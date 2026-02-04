@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Вопрос к тебе 💌</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffd6e8, #fff);
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      max-width: 420px;
+      width: 90%;
+      z-index: 1;
+    }
+
+    h1 {
+      font-size: 26px;
+      margin-bottom: 30px;
+    }
+
+    button {
+      padding: 12px 26px;
+      font-size: 16px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+    }
+
+    #yes {
+      background: #ff5fa2;
+      color: white;
+    }
+
+    #no {
+      background: #ddd;
+      position: fixed; /* 🔑 ВАЖНО */
+      z-index: 999;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="step1">
+    <h1>У меня к тебе один важный вопрос…</h1>
+    <button onclick="next()">Жми</button>
+  </div>
+
+  <div class="card hidden" id="step2">
+    <h1>Ты пойдёшь со мной на свидание? 💫</h1>
+    <button id="yes" onclick="yesClick()">Да 💖</button>
+  </div>
+
+  <!-- кнопка НЕТ вне карточки -->
+  <button id="no" class="hidden">Нет</button>
+
+  <div class="card hidden" id="step3">
+    <h1>
+      Тогда договорились 🥰  
+      <br><br>
+      Я напишу тебе детали
+    </h1>
+  </div>
+
+<script>
+  function next() {
+    document.getElementById('step1').classList.add('hidden');
+    document.getElementById('step2').classList.remove('hidden');
+
+    const noBtn = document.getElementById('no');
+    noBtn.classList.remove('hidden');
+    moveNoButton();
+  }
+
+  function yesClick() {
+    fetch("https://formspree.io/f/mdadqyeo", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        message: "Она нажала ДА 💖",
+        time: new Date().toLocaleString()
+      })
+    });
+
+    document.getElementById('step2').classList.add('hidden');
+    document.getElementById('no').classList.add('hidden');
+    document.getElementById('step3').classList.remove('hidden');
+  }
+
+  const noBtn = document.getElementById('no');
+
+  function moveNoButton() {
+    const padding = 20;
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - padding);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - padding);
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+  }
+
+  noBtn.addEventListener('mouseover', moveNoButton);
+  noBtn.addEventListener('click', moveNoButton);
+</script>
+
+</body>
+</html>
